@@ -1,0 +1,30 @@
+exec(open('v3.py').read().split(" shot('lib3')")[0]+"""
+ ev("localStorage.motion='less';motionPref();home()")
+ t.wait_for_timeout(200)
+ for w,h in [(320,640),(360,720),(412,915),(836,392)]:
+  t.set_viewport_size({'width':w,'height':h})
+  ev("document.getElementById('toast').hidden=true")
+  def validate():
+   print(w,ev('pageId'),ev('''Array.from(document.querySelectorAll("section:not([hidden]) header,section:not([hidden]) footer,section:not([hidden]) main,#work:not([hidden]) .sub")).map(e=>[e.localName,e.scrollWidth-e.clientWidth])'''))
+  validate()
+  if w==320:t.screenshot(path='build/smallhome.png')
+  click('#list .item')
+  validate()
+  click('#texturesTab')
+  validate()
+  t.locator('#cards').get_by_text('blast-furnace.png',exact=True).click()
+  validate()
+  t.wait_for_function('!!artwork')
+  if w==320:t.screenshot(path='build/smallpaint.png')
+  click('#tone')
+  t.fill('#hex','#ffeead')
+  click('#setColor')
+  assert ev("$('color').value")=='#ffeead'
+  ev('back();browse(false)')
+  t.locator('#cards').get_by_text('高炉',exact=True).click()
+  validate()
+  if w==320:t.screenshot(path='build/smallcode.png')
+  ev('back();back()')
+  t.wait_for_timeout(150)
+ assert not errors
+""")

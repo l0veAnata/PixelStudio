@@ -1,0 +1,72 @@
+from playwright.sync_api import sync_playwright
+import subprocess,json,os,base64,glob,sys,io,zipfile
+with sync_playwright() as p:
+ b=p.chromium.launch(executable_path=os.path.abspath(os.getenv('CHROME','build/chrome')),args=['--no-sandbox'])
+ t=b.new_page(viewport={'width':390,'height':810},has_touch=True)
+ errors=[]
+ t.on('pageerror',lambda e:(errors.append(str(e)),print('ERROR',e)))
+ t.add_init_script('window.Host={pickPNG:()=>{},build:s=>window.src=s,save:(n,d)=>window.saved=[n,d]}')
+ t.goto('file://'+os.path.abspath('assets/index.html'))
+ t.set_default_timeout(2800)
+ ev=t.evaluate
+ def click(s):t.locator(s+':visible').first.click()
+ def shot(n):
+  t.wait_for_timeout(580);ev("document.getElementById('toast').hidden=true")
+  t.screenshot(path='build/'+n+'.png')
+ t.wait_for_function('!!window.Host && !!db')
+ ev('s=>receive(s)',base64.b64encode(open(sys.argv[1],'rb').read()).decode())
+ shot('lib3')
+ click('#texturesTab')
+ shot('gallery')
+ t.get_by_text('blast-furnace.png',exact=True).click()
+ shot('paint')
+ click('#combine')
+ shot('paint2')
+ print(ev('[artwork.k,siblings(),canvas.width,canvas.height]'))
+ click('#combine')
+ r=t.locator('#bitmap').bounding_box()
+ print('rect',r)
+ x=r['x']+r['width']*.45;y=r['y']+r['height']*.4
+ old=ev("canvas.toDataURL()")
+ t.mouse.move(x,y);t.mouse.down();t.mouse.move(x+40,y+45,steps=8);t.mouse.up()
+ assert old!=ev('canvas.toDataURL()')
+ click('#undoP');assert old==ev('canvas.toDataURL()')
+ click('#redoP');assert old!=ev('canvas.toDataURL()')
+ click('#paint header .primary')
+ assert ev("P.bin['assets/sprites/blast-furnace.png']")!=old.split(',')[1]
+ click('#libraryTab')
+ t.get_by_text('高炉',exact=True).click()
+ shot('code3')
+ cdp=t.context.new_cdp_session(t)
+ def finger(typ,pts):
+  cdp.send('Input.dispatchTouchEvent',dict(type='touch'+typ,touchPoints=[{'x':x,'y':y,'id':i} for i,(x,y) in enumerate(pts)]))
+ ev("""window.evts=[]; for(let n of ['touchstart','touchmove','touchend','touchcancel'])document.addEventListener(n,e=>evts.push([n,...Array.from(e.touches,t=>t.clientX),pinch?.size,pinch?.d,zoomValue()]),true)""")
+ finger('Start',[(130,300),(230,300)])
+ for j in range(1,6):
+  finger('Move',[(130-j*4,300),(230+j*4,300)])
+ finger('End',[])
+ shot('zoom')
+ print('zoom',ev('zoomValue()'))
+ assert ev('zoomValue()')==21
+ click('#directTex')
+ click('#paint header button[aria-label="贴图选项"]')
+ click('#body button')
+ t.once('dialog',lambda d:d.accept())
+ ev('data=>pickedPNG(JSON.stringify({name:"iron.png",data}))',old.split(',')[1])
+ click('#paint .primary')
+ assert ev("P.bin['assets/sprites/blast-furnace.png']")==old.split(',')[1]
+ ev("back();gallery();choosePNG()")
+ ev('data=>pickedPNG(JSON.stringify({name:"new-art.png",data}))',old.split(',')[1])
+ shot('modal')
+ click('#openArt')
+ click('[data-brush=fill]')
+ t.mouse.click(x,y)
+ click('#paint .primary')
+ assert ev("!!P.bin['assets/sprites/new-art.png']")
+ ev('backup()');t.wait_for_function("window.saved!==undefined")
+ archive=zipfile.ZipFile(io.BytesIO(base64.b64decode(ev('saved[1]'))))
+ assert 'assets/sprites/new-art.png' in archive.namelist()
+ ev("back();back()")
+ shot('home3')
+ assert not errors
+ print('PASS')

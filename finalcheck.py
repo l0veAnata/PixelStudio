@@ -1,0 +1,30 @@
+exec(open('v3.py').read().split(" shot('lib3')")[0]+open('regression.py').read().split(" def compile_mod():")[0][-0:0]+' def compile_mod():'+open('regression.py').read().split(" def compile_mod():")[1].split(' t.wait_for_function("!!document')[0]+"""
+ ev('gallery()')
+ click('#textureActions button:nth-child(2)')
+ t.fill('#slug','custom')
+ click('#openArt')
+ t.wait_for_function("!!artwork")
+ assert ev('canvas.width===32')
+ click('#layerBtn')
+ t.once('dialog',lambda d:d.accept())
+ click('#body button:last-of-type')
+ assert ev("$('slug').value")== 'custom-top'
+ click('#openArt')
+ t.wait_for_function("artwork.k.endsWith('custom-top.png')")
+ r=t.locator('#bitmap').bounding_box()
+ t.mouse.click(r['x']+50,r['y']+60)
+ click('#combine')
+ assert ev("viewport.querySelectorAll('img').length")==1
+ ev("savePNG()")
+ t.wait_for_timeout(350)
+ assert ev('textures().length')==11
+ ev("backup()")
+ t.wait_for_function('!!window.saved')
+ ev("back();back();receive(saved[1])")
+ assert ev("P.bin['assets/sprites/custom-top.png']!==undefined")
+ compile_mod()
+ z=zipfile.ZipFile('build/tested/config/mods/universal-alloy.jar')
+ for n in ['custom.png','custom-top.png','blast-furnace.png','blast-furnace-top.png']:
+  assert z.read('sprites/'+n)==base64.b64decode(ev("k=>P.bin['assets/sprites/'+k]",n))
+ print('layer export / backup reload / JAR PASS')
+""")

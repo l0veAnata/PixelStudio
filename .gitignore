@@ -1,0 +1,11 @@
+build/*
+!build/Api.java
+!build/compiler.jar
+!build/dx.jar
+*.apk
+*.idsig
+*.p12
+*.jks
+*.keystore
+.env*
+__pycache__/
