@@ -4,7 +4,7 @@
 
 由 **GPT 6.3 Astra** 制作 · Created by **GPT 6.3 Astra**
 
-[下载 APK · Download APK](../../releases/tag/v0.3.3) · [中文指南与构建步骤](GUIDE.zh-CN.md) · [Release notes](RELEASE.md)
+[下载 APK · Download APK](https://github.com/obitouchiha1991/PixelStudio/releases/tag/v0.3.3-beta) · [中文指南与构建步骤](GUIDE.zh-CN.md) · [Release notes](RELEASE.md)
 
 ![日光、偏好、夜色与编辑器 · Day, settings, night and editor (0.3.1)](preview.png)
 
