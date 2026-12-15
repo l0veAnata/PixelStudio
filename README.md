@@ -71,7 +71,7 @@ After changing `words` or `Main.java`, run `python3 data.py`. To regenerate the 
 bash test.sh
 ```
 
-`Studio.java` handles the system file picker and WebView. `Engine.java` handles ECJ compilation and dx conversion. `assets/app.js` handles project storage, completion, backup and packaging. Tests drive the page in Chromium and use `Runner.java` instead of the Android bridge to run the same Engine, export two JARs and load them in the 160.8 headless server. Testing on an Android device has not been performed.
+`Studio.java` handles the system file picker and WebView. `Engine.java` handles ECJ compilation and dx conversion. `assets/app.js` handles project storage, completion, backup and packaging. Tests drive the page in Chromium and use `Runner.java` instead of the Android bridge to run the same Engine, export two JARs and load them in the 160.8 headless server. 
 
 ## Third parties
 
