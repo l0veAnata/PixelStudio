@@ -8,6 +8,7 @@ The editor's bottom bar scrolls horizontally. Tap an item ID to find that item i
 
 Copy uses the selection by default, or the current editor contents when there is no selection. Select text with the system selection handles, then choose Use Selection to replace it by pasting. Plain text is read from the system clipboard only when Paste is tapped. In Chinese mode, a wall description can be added inside its initializer using `描述 = "由精铁制成。";` (equivalent to `description = "Made of refined iron.";`).
 
+Latest News : Beta 0.3.3 has been tested and confirmed to run successfully on the developer's Android phone running Android 16.0 (API level 36).
 ## 0.3.2 offline compilation fix
 
 The 45 ECJ parser `.rsc` files and `readableNames.props` are now included. In the original 0.3.1, the first parse could report `missing file parser1.rsc`, followed later by `NoClassDefFoundError`. Install the fixed build with the same signature; no mod changes are needed.
