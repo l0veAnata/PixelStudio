@@ -16,9 +16,9 @@ The existing files in `licenses/` must be retained. This notice supplements thos
 | setimmediate | 1.0.5 | Bundled inside `assets/zip.js` | MIT; see Appendix A |
 | Eclipse Compiler for Java (ECJ) | 4.6.1; bundle 3.12.1.v20160829-0950 | `build/compiler.jar`; compiled into the application DEX by the build process; ECJ resources are also packaged | EPL-1.0; see `licenses/EPL.html` and the JAR's `about.html` |
 | Android dx / AndroidDx | 1.16 | `build/dx.jar`; compiled into the application DEX by the build process | Maven POM declares MIT; underlying Android source files carry Apache-2.0 notices. Both are disclosed below; this is **not** a claim that recipients may arbitrarily choose only one |
-| Mindustry API-derived signatures | 160.8 is declared by the README; exact binary provenance is not independently established | `mindustry/**` entries in `assets/api.jar` | GPL version 3; see `licenses/GPL-3` and Section 2 |
-| Arc API-derived signatures | 160.8 is declared by the README; exact binary provenance is not independently established | `arc/**` entries in `assets/api.jar` | Apache-2.0; see `licenses/Apache-2.0` |
-| Android SDK API-derived signatures | Platform 35 is declared by the README; exact binary provenance is not independently established | `java/**` and `javax/**` entries in `assets/api.jar` | Not relicensed under the project MIT license. See the unresolved issue in Section 5 |
+| Mindustry API-derived signatures | 160.8 is declared by the README; matching binary recorded in Section 5 | `mindustry/**` entries in `assets/api.jar` | GPL version 3; see `licenses/GPL-3` and Section 2 |
+| Arc API-derived signatures | 160.8 is declared by the README; matching binary recorded in Section 5 | `arc/**` entries in `assets/api.jar` | Apache-2.0; see `licenses/Apache-2.0` |
+| Android SDK API-derived signatures | Platform 35 is declared by the README; matching binary recorded in Section 5 | `java/**` and `javax/**` entries in `assets/api.jar` | Not relicensed under the project MIT license. See the unresolved issue in Section 5 |
 
 ### Verified upstream artifacts
 
@@ -93,13 +93,19 @@ The README identifies Android SDK Platform 35 as a source of API signatures. The
 
 ## 5. Unresolved provenance and distribution items
 
-1. **Exact API inputs:** The archive does not contain a provenance manifest or hashes tying `assets/api.jar` to exact Mindustry, Arc and Android SDK inputs. Version 160.8 and Platform 35 are README declarations, not independently verified binary provenance. Before distributing, the maintainer should confirm and record the exact tags or commits, input artifacts, generation steps and corresponding source locations.
+1. **API index reproduction.** Running build/Api.java with these local inputs in order reproduced all 3,855 entry names and uncompressed contents of the checked-in index. ZIP timestamps may differ. This verifies matching binaries, not upstream source commits. See the Linux build section of README.md.
+
+   | Artifact | SHA-256 |
+   | --- | --- |
+   | Mindustry server 160.8 including Arc (build/game.jar) | faeaf247a8b622de940181a96cb21cb20692d3c3da4e8ac3f79cb4af5059aa6c |
+   | Android Platform 35 (build/android-35/android.jar) | 4566663c3876e022b4fa4ced8c8697c4ab1688267f090114fd92d027b32e619b |
+   | Checked-in assets/api.jar | 720ecaccf7a19201d56948155ed09a21e2d0a58ec57c31bb7c2689f8e76c352f |
 
 2. **Android SDK-derived entries:** The redistribution basis for the Android SDK-derived entries is not established by the supplied archive. This notice does not cure that issue. Review the applicable Android SDK terms and AOSP notices, or obtain an appropriately licensed replacement, before treating binary redistribution as cleared.
 
-3. **APK notice packaging:** The Beta 0.3.3 `build.sh` packages `assets/` and selected compiler resources, but does not add the root `LICENSE`, root `THIRD_PARTY_NOTICES.md` or root `licenses/` directory to the APK. Adding repository documentation does not modify the existing APK or establish that all notices accompany an already released binary. Binary distribution requires a separate notice-delivery review.
+3. **APK notice packaging.** The original v0.3.3-beta APK predates this change. New builds include LICENSE, THIRD_PARTY_NOTICES.md and the licenses directory under assets/legal/ and compare them after signing. This does not resolve the SDK question above.
 
-4. **Build-only tools:** JDK 21, Android SDK Build Tools 35, Python Playwright, Chromium, FFmpeg, zip and unzip are described as build or test tools, not as bundled PixelStudio runtime components. Their license obligations depend on how those tools are separately obtained or redistributed. The build script downloads Android tools separately; this notice does not grant rights to those downloads.
+4. **Build-only tools:** JDK 21, Android SDK Build Tools 35, Python Playwright, Chromium, FFmpeg, zip and unzip are described as build or test tools, not as bundled PixelStudio runtime components. Their license obligations depend on how those tools are separately obtained or redistributed. The README setup commands download Android tools separately; this notice does not grant rights to those downloads.
 
 ## Appendix A — MIT copyright notices and permission text
 

@@ -1,4 +1,14 @@
-# PixelStudio Beta 0.3.3
+# 像素助手 · PixelStudio Beta 0.3.3
+
+安卓端像素工厂 Java 模组编辑器，支持中文编辑、物品 ID 查询、PNG 贴图绘制和离线打包。打开示例工程，修改青玉墙的生命值，切到 Java 即可查看对应源码。
+
+An Android editor for Mindustry Java mods. Write code with Chinese aliases, look up item IDs, draw sprites and build mod JARs offline.
+
+由 GPT 6.3 Astra 制作 · Created by GPT 6.3 Astra
+
+[下载 APK · Download APK](https://github.com/l0veAnata/PixelStudio/releases/download/v0.3.3-beta/PixelStudio-0.3.3.apk) · [中文指南](GUIDE.zh-CN.md) · [Release notes](RELEASE.md) · [第三方声明 · Third-party notices](THIRD_PARTY_NOTICES.md)
+
+![界面预览 · Interface preview (0.3.1)](preview.png)
 
 For Android 8+ and a recent Android System WebView. No internet permission is requested. The beta signature is used; export a source backup before uninstalling or changing signatures.
 
@@ -8,12 +18,13 @@ The editor's bottom bar scrolls horizontally. Tap an item ID to find that item i
 
 Copy uses the selection by default, or the current editor contents when there is no selection. Select text with the system selection handles, then choose Use Selection to replace it by pasting. Plain text is read from the system clipboard only when Paste is tapped. In Chinese mode, a wall description can be added inside its initializer using `描述 = "由精铁制成。";` (equivalent to `description = "Made of refined iron.";`).
 
-Latest News : Beta 0.3.3 has been tested and confirmed to run successfully on the developer's Android phone running Android 16.0 (API level 36).
+The maintainer reports a successful run on an Android 16 phone (API 36).
+
 ## 0.3.2 offline compilation fix
 
 The 45 ECJ parser `.rsc` files and `readableNames.props` are now included. In the original 0.3.1, the first parse could report `missing file parser1.rsc`, followed later by `NoClassDefFoundError`. Install the fixed build with the same signature; no mod changes are needed.
 
-After signing, `build.sh` runs `bash check-apk.sh PixelStudio-0.3.2.apk`. On a desktop JVM, the script uses only ECJ class files and separately loads compiler resources and the API index from the finished APK. It checks repeated compilation, Chinese variable names, syntax diagnostics, DEX output and resource integrity. This check does not emulate the Android runtime.
+After signing, `build.sh` runs `bash check-apk.sh PixelStudio-0.3.3.apk`. On a desktop JVM, the script uses only ECJ class files and separately loads compiler resources and the API index from the finished APK. It checks repeated compilation, Chinese variable names, syntax diagnostics, DEX output and resource integrity. This check does not emulate the Android runtime.
 
 ## 0.3.1 glass interface
 
@@ -28,7 +39,7 @@ On the build machine, point `CHROME` to Chromium and install Python Playwright. 
 
 ```sh
 python3 glasscheck.py
-python3 upgradecheck.py PixelStudio-0.3.1.apk PixelStudio-0.3.2.apk
+python3 upgradecheck.py PixelStudio-0.3.2.apk PixelStudio-0.3.3.apk
 ```
 
 ## Editing and textures
@@ -81,6 +92,6 @@ Additional clarification: JSZip is dual licensed under MIT or GPL-3.0-or-later, 
 
 ## License
 
-Original PixelStudio code and content are licensed under the [MIT License](LICENSE). This grant does not cover third-party components or change their existing licenses. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for complete third-party notices; the original license texts remain in the `licenses/` directory.
+Original PixelStudio code and content are licensed under the [MIT License](LICENSE). This grant does not cover third-party components or change their existing licenses. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for third-party notices; the original license texts remain in the `licenses/` directory.
 
-In particular, JSZip's GPL-3.0-or-later branch is optional and this project elects MIT; by contrast, the Mindustry-derived `mindustry/**` entries in `assets/api.jar` are treated as GPL-3.0 material. The supplied materials do not independently establish the exact inputs to `api.jar` or the redistribution basis for Android SDK-derived signatures. The current build script does not automatically add the root license files to the APK, so these repository documents do not establish that all redistribution obligations for an existing APK have been fulfilled.
+In particular, JSZip's GPL-3.0-or-later branch is optional and this project elects MIT; by contrast, the Mindustry-derived `mindustry/**` entries in `assets/api.jar` are treated as GPL-3.0 material. See Section 5 of the notices for API input hashes and the unresolved SDK redistribution question. New builds package notices under assets/legal/. The original v0.3.3-beta APK is unchanged.

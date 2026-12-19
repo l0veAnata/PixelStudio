@@ -12,7 +12,7 @@
 
 补齐 ECJ 解析器的 45 个 .rsc 文件和 readableNames.props。原版 0.3.1 的首次解析可能报 missing file parser1.rsc，之后可能报 NoClassDefFoundError。安装同一签名的修复版即可，无需修改模组。
 
-build.sh 签名后会运行 bash check-apk.sh PixelStudio-0.3.2.apk。脚本在桌面 JVM 上只使用 ECJ 的类文件，单独从成品 APK 加载编译器资源和 API 索引，验证重复编译、中文变量名、语法诊断、DEX 输出与资源完整性。该检查不模拟 Android 运行时。
+build.sh 签名后会运行 bash check-apk.sh PixelStudio-0.3.3.apk。脚本在桌面 JVM 上只使用 ECJ 的类文件，单独从成品 APK 加载编译器资源和 API 索引，验证重复编译、中文变量名、语法诊断、DEX 输出与资源完整性。该检查不模拟 Android 运行时。
 
 ## 0.3.1 玻璃界面
 
@@ -27,7 +27,7 @@ build.sh 签名后会运行 bash check-apk.sh PixelStudio-0.3.2.apk。脚本在�
 
 ```sh
 python3 glasscheck.py
-python3 upgradecheck.py PixelStudio-0.3.1.apk PixelStudio-0.3.2.apk
+python3 upgradecheck.py PixelStudio-0.3.2.apk PixelStudio-0.3.3.apk
 ```
 
 ## 编辑与贴图
@@ -70,8 +70,10 @@ bash build.sh
 bash test.sh
 ```
 
-Studio.java 负责系统文件选择与 WebView。Engine.java 负责 ECJ 编译及 dx 转换。assets/app.js 负责项目存储、补全、备份、打包。测试中以 Chromium 驱动页面并通过 Runner.java 替代安卓桥接运行同一 Engine，导出两个 JAR 并在 160.8 无头服务端加载。未在安卓设备测试。
+Studio.java 负责系统文件选择与 WebView。Engine.java 负责 ECJ 编译及 dx 转换。assets/app.js 负责项目存储、补全、备份、打包。测试中以 Chromium 驱动页面并通过 Runner.java 替代安卓桥接运行同一 Engine，导出两个 JAR 并在 160.8 无头服务端加载。维护者已在 Android 16（API 36）手机上确认 0.3.3 可运行。
 
 ## 第三方
 
 CodeMirror 5.65.16 和 JSZip 3.10.1 使用 MIT。ECJ 4.6.1 使用 EPL 1.0，源代码见 https://repo.maven.apache.org/maven2/org/eclipse/jdt/core/compiler/ecj/4.6.1/ 。Android dx 来自 Maven com.rover12421.android:dx:1.16，Apache 2.0。API 签名来自 https://github.com/Anuken/Mindustry 和 https://github.com/Anuken/Arc 以及 Android SDK。索引仅供编译，去除了方法实现。许可见 licenses 目录。
+
+[原创部分的 MIT 许可](LICENSE) 与 [第三方声明](THIRD_PARTY_NOTICES.md) 分别列出。新构建会将许可文件放入 APK 的 assets/legal/ 目录，已发布的旧包不变。
